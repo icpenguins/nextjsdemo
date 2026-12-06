@@ -1,7 +1,6 @@
 'using strict'
 
 import React from 'react'
-import fetch from 'isomorphic-unfetch'
 import styles from './TirePressureData.module.css'
 
 export default class TirePressureData extends React.Component {

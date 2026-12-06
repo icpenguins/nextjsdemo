@@ -23,7 +23,7 @@ steps:
 - task: NodeTool@0
   displayName: 'Install Node.js'
   inputs:
-    versionSpec: '10.x'
+    versionSpec: '24.x'
 
 - script: |
     npm install
@@ -54,7 +54,6 @@ steps:
       pages\**
       static\**
       utils\**
-      babel.config.js
       Dockerfile
       docker-compose.yml
       next.config.js

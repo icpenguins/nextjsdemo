@@ -1,14 +1,19 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render, screen } from '@testing-library/react';
 
 import Navigation from '../../component/navigation'
 
 describe('component:navigation - rendering', () => {
-    it('should render without throwing and error', () => {
-        expect(shallow(<Navigation />).contains(<div id="nav_links"></div>))
+    it('should render the Home and Tire Pressure links', () => {
+        render(<Navigation />)
+
+        expect(screen.getByRole('link', { name: 'Home' }).getAttribute('href')).toBe('/')
+        expect(screen.getByRole('link', { name: 'Tire Pressure' })).not.toBeNull()
     })
 
     it('should be selectable by ID "nav_links"', function() {
-        expect(shallow(<Navigation />).is('#nav_links')).toBe(true);
+        const { container } = render(<Navigation />)
+
+        expect(container.firstChild.id).toBe('nav_links');
     });
 })

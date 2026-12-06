@@ -1,10 +1,10 @@
 import React from 'react'
-import { Container, Jumbotron } from 'react-bootstrap'
+import { Container } from 'react-bootstrap'
 
 export default class Index extends React.Component {
     render() {
         return (
-            <Jumbotron fluid>
+            <div className="jumbotron jumbotron-fluid">
                 <Container>
                     <h1>Your Tire Information Pit Stop</h1>
                     <h4>What you need to know.</h4>
@@ -21,7 +21,7 @@ export default class Index extends React.Component {
                         This site aims to provide these details and others in one, centralize location for your use. Expect the content to expand over time.
                     </p>
                 </Container>
-            </Jumbotron>
+            </div>
         )
     }
 }

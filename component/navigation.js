@@ -8,14 +8,10 @@ export default class Navigation extends React.Component {
         <div id="nav_links">
         <ul>
             <li>
-                <Link href="/">
-                    <a>Home</a>
-                </Link>
+                <Link href="/">Home</Link>
             </li>
             <li>
-                <Link href="/pages/tirepressure" as="/tirepressure">
-                    <a>Tire Pressure</a>
-                </Link>
+                <Link href="/pages/tirepressure" as="/tirepressure">Tire Pressure</Link>
             </li>
         </ul>
         </div>

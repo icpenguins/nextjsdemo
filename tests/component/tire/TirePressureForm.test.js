@@ -1,61 +1,80 @@
 'using strict'
 
-import { mount } from 'enzyme'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import TirePressureForm from '../../../component/tire/TirePressureForm'
+
+const realFetch = global.fetch
+
+// Spy: answers every request with one row of pressure data and records the requested URLs.
+function spyOnFetch() {
+    global.fetch = jest.fn().mockResolvedValue({
+        json: () => ({
+            data: { loadToPsi: 59.38, loadToPsiList: [{ psi: 4, load: 238 }] },
+            errors: [ ]
+        })
+    })
+
+    return global.fetch
+}
+
+function enter(container, name, value) {
+    fireEvent.change(container.querySelector(`input[name="${name}"]`), { target: { value: value } })
+}
+
+async function pressureDataShown(container) {
+    await waitFor(() => expect(container.querySelectorAll('#tirePressureData').length).toBe(1))
+}
+
+afterEach(() => {
+    global.fetch = realFetch
+})
 
 describe('component:tire:pressuredform - tire pressure form', () => {
 
     it('should be div id=tirePressureForm', () => {
-        let wrapper = shallow(<TirePressureForm />)
+        const { container } = render(<TirePressureForm />)
 
-        expect(wrapper.find('#tirePressureForm').length).toBe(1)
+        expect(container.querySelectorAll('#tirePressureForm').length).toBe(1)
     })
 
-    it('should be set the state value for max_load', () => {
-        let wrapper = mount(<TirePressureForm />)
-        let propName = 'max_load'
-        let propValue = 3860
+    it('should request the load for the entered max_load', async () => {
+        const fetchSpy = spyOnFetch()
+        const { container } = render(<TirePressureForm />)
 
-        let load = wrapper.find(`input[name="${propName}"]`)
-        load.simulate('change', { target: { name: propName, value: propValue } })
+        enter(container, 'max_load', '3860')
+        fireEvent.click(screen.getByRole('button', { name: 'Get Load' }))
 
-        expect(wrapper.state(propName)).toBe(propValue)
+        await pressureDataShown(container)
+        expect(fetchSpy).toHaveBeenCalledWith(expect.stringContaining('max_load=3860'))
     })
 
-    it('should be set the state value for max_psi', () => {
-        let wrapper = mount(<TirePressureForm />)
-        let propName = 'max_psi'
-        let propValue = 65
+    it('should request the load for the entered max_psi', async () => {
+        const fetchSpy = spyOnFetch()
+        const { container } = render(<TirePressureForm />)
 
-        let load = wrapper.find(`input[name="${propName}"]`)
-        load.simulate('change', { target: { name: propName, value: propValue } })
+        enter(container, 'max_psi', '65')
+        fireEvent.click(screen.getByRole('button', { name: 'Get Load' }))
 
-        expect(wrapper.state(propName)).toBe(propValue)
+        await pressureDataShown(container)
+        expect(fetchSpy).toHaveBeenCalledWith(expect.stringContaining('max_psi=65'))
     })
 
-    it('must click and must accept enter', () => {
-        let wrapper = mount(<TirePressureForm />)
-        const props = [
-            {
-                name: 'max_load',
-                value: 3860
-            },
-            {
-                name: 'max_psi',
-                value: 65
-            }
-        ]
+    it('must click and must accept enter', async () => {
+        const fetchSpy = spyOnFetch()
+        const { container } = render(<TirePressureForm />)
+        const button = screen.getByRole('button', { name: 'Get Load' })
 
-        const event = {
-            keyCode: 13,
-            preventDefault: jest.fn()
-        }
+        enter(container, 'max_load', '3860')
+        enter(container, 'max_psi', '65')
 
-        wrapper.find(`input[name="${props[0].name}"]`).simulate('change', { target: { name: props[0].name, value: props[0].value } })
-        wrapper.find(`input[name="${props[1].name}"]`).simulate('change', { target: { name: props[1].name, value: props[1].value } })
-        wrapper.find('button').simulate('click', event)
-        wrapper.find('button').simulate('keyDown', event)
+        fireEvent.click(button)
+        await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
+        await pressureDataShown(container)
 
-        expect(event.preventDefault.mock.calls.length).toBe(2)
+        fireEvent.keyDown(button, { keyCode: 13 })
+        await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2))
+
+        expect(fetchSpy).toHaveBeenNthCalledWith(1, '/api/tire/pressure?max_load=3860&max_psi=65')
+        expect(fetchSpy).toHaveBeenNthCalledWith(2, '/api/tire/pressure?max_load=3860&max_psi=65')
     })
 })

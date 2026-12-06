@@ -1,23 +1,19 @@
 'using strict'
 
-import Enzyme from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16'
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react'
 
 import HostName from '../../model/hostname';
 
-Enzyme.configure({ adapter: new Adapter() })
+// Stub: the machine's name is replaced so the test gives the same result on every host.
+jest.mock('os', () => ({
+    ...jest.requireActual('os'),
+    hostname: () => 'test-host'
+}))
 
-var wrapper
-
-// https://jestjs.io/docs/en/setup-teardown
-// Why: https://stderr.brandonistenes.com/testing-nextjs-pages-with-enzyme/
-beforeEach(async () => {
+test('should render the host name from the initial props', async () => {
     const props = await HostName.getInitialProps()
 
-    wrapper = shallow(<HostName { ...props }/>);
-})
+    const { container } = render(<HostName { ...props }/>)
 
-test('Test ', () => {
-    expect(wrapper).toMatchSnapshot();
+    expect(container.textContent).toBe('test-host')
 });

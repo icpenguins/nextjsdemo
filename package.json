@@ -6,7 +6,6 @@
   "scripts": {
     "build": "next build",
     "dev": "next",
-    "export": "next export",
     "start": "next start",
     "test": "jest"
   },
@@ -18,37 +17,6 @@
   ],
   "author": "4252 Concepts LLC",
   "license": "ISC",
-  "jest": {
-    "verbose": true,
-    "collectCoverage": true,
-    "collectCoverageFrom": [
-      "**/*.{js,jsx}",
-      "!babel.config.js",
-      "!next.config.js",
-      "!pages/_*.js",
-      "!**/coverage/**",
-      "!**/node_modules/**",
-      "!**/vendor/**"
-    ],
-    "coverageReporters": [
-      "lcov",
-      "cobertura"
-    ],
-    "moduleNameMapper": {
-      "\\.css$": "identity-obj-proxy"
-    },
-    "reporters": [
-      "default",
-      "jest-junit"
-    ],
-    "setupFilesAfterEnv": [
-      "jest-enzyme"
-    ],
-    "testEnvironment": "enzyme",
-    "testEnvironmentOptions": {
-      "enzymeAdapter": "react16"
-    }
-  },
   "jest-junit": {
     "suiteName": "NextJS Demo Tests",
     "outputDirectory": "./artifacts",
@@ -59,31 +27,23 @@
     "usePathForSuiteName": "true"
   },
   "dependencies": {
-    "@babel/runtime": "^7.12.1",
-    "@zeit/next-css": "^1.0.1",
-    "bootstrap": "^4.5.3",
-    "isomorphic-unfetch": "^3.1.0",
-    "next": "^9.5.5",
-    "react": "^16.14.0",
-    "react-bootstrap": "^1.4.0",
-    "react-dom": "^16.14.0",
-    "react-helmet": "^5.2.1"
+    "bootstrap": "^5.3.9",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@babel/preset-env": "^7.12.1",
-    "@babel/preset-react": "^7.12.1",
-    "@types/jest": "^24.9.1",
-    "@types/node": "^12.19.1",
-    "babel-jest": "^24.9.0",
-    "babel-plugin-transform-runtime": "^6.23.0",
-    "enzyme": "^3.11.0",
-    "enzyme-adapter-react-16": "^1.15.5",
-    "identity-obj-proxy": "^3.0.0",
-    "jest": "^24.9.0",
-    "jest-environment-enzyme": "^7.1.2",
-    "jest-enzyme": "^7.1.2",
-    "jest-junit": "^8.0.0",
-    "react-test-renderer": "^16.14.0",
-    "ts-jest": "^24.3.0"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-junit": "^17.0.0"
+  },
+  "overrides": {
+    "glob": "^14.0.8",
+    "minimatch": "^11.0.10"
   }
 }
