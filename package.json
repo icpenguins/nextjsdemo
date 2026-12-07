@@ -84,6 +84,6 @@
     "jest-enzyme": "^7.1.2",
     "jest-junit": "^8.0.0",
     "react-test-renderer": "^16.14.0",
-    "ts-jest": "^24.3.0"
+    "ts-jest": "^29.4.15"
   }
 }
