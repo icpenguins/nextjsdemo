@@ -92,12 +92,10 @@ export default class TirePressureForm extends React.Component {
     render() {
         return (
             <div id="tirePressureForm">
-                <Row className="no-gutters">
+                <Row className="g-0">
                     <Col md={4}>
                         <InputGroup id="max_load" className="mb-3">
-                            <InputGroup.Prepend>
-                                <InputGroup.Text>Max Load, Single</InputGroup.Text>
-                            </InputGroup.Prepend>
+                            <InputGroup.Text>Max Load, Single</InputGroup.Text>
                             <FormControl
                                 name="max_load"
                                 as="input"
@@ -112,9 +110,7 @@ export default class TirePressureForm extends React.Component {
                     </Col>
                     <Col md={4}>
                         <InputGroup id="max_psi" className="mb-3">
-                            <InputGroup.Prepend>
-                                <InputGroup.Text>Max PSI, Cold</InputGroup.Text>
-                            </InputGroup.Prepend>
+                            <InputGroup.Text>Max PSI, Cold</InputGroup.Text>
                             <FormControl
                                 name="max_psi"
                                 as="input"
@@ -128,17 +124,15 @@ export default class TirePressureForm extends React.Component {
                         </InputGroup>
                     </Col>
                 </Row>
-                <Row className="no-gutters">
+                <Row className="g-0">
                     <Col md={8}>
                         <div sytle={style.tirePressureOptionalData}>Optional Details</div>
                     </Col>
                 </Row>
-                <Row className="no-gutters">
+                <Row className="g-0">
                     <Col md={4}>
                         <InputGroup id="vehicle_weight" className="mb-3">
-                            <InputGroup.Prepend>
-                                <InputGroup.Text>Vehicle Weight (lbs)</InputGroup.Text>
-                            </InputGroup.Prepend>
+                            <InputGroup.Text>Vehicle Weight (lbs)</InputGroup.Text>
                             <FormControl
                                 name="vehicle_weight"
                                 as="input"

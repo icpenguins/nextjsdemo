@@ -2,6 +2,12 @@
 
 [![Build Status](https://dev.azure.com/4252/NextJSDemo/_apis/build/status/icpenguins.nextjsdemo?branchName=master)](https://dev.azure.com/4252/NextJSDemo/_build/latest?definitionId=1&branchName=master)
 
+## Node.js and dependencies
+
+The build pipeline and the container use Node.js 24. Next.js 16 needs Node.js 20.9 or later.
+
+`package.json` has an `overrides` entry for `glob` and `minimatch`. Jest 30.5 asks for versions of both that have open security advisories, and the entry replaces them with the patched ones. Remove the entry when a Jest release asks for `glob` 14.0.6 or later and `minimatch` 11.0.8 or later, and `npm audit` reports nothing without it.
+
 ## VS Code settings.json
 
 The three settings below are to workaround two different bugs. Typically you would use `"jest.showCoverageOnLoad": true` in the VS Code settings file to have Jest run automatically. However, there are cases where it crashes stating that it has failed to start to many times. The setting below resolves that issue.

@@ -1,6 +1,6 @@
 import React from 'react'
 import App from 'next/app'
-import Helmet from 'react-helmet'
+import Head from 'next/head'
 import Image from 'react-bootstrap/Image'
 import Navbar from 'react-bootstrap/Navbar'
 import Nav from 'react-bootstrap/Nav'
@@ -14,24 +14,19 @@ export default class NextjsDemo extends App {
 
     return (
       <>
-        <Helmet
-          htmlAttributes={{ lang: 'en' }}
-          title='Tire Information'
-          link={[
-              { rel: 'shortcut icon', href: '/static/icon/favicon.ico' },
-              { rel: 'apple-touch-icon', sizes: '180x180', href: '/static/icon/apple-touch-icon.png' },
-              { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/static/icon/favicon-16x16.png' },
-              { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/static/icon/favicon-32x32.png' },
-              { rel: 'manifest', href: '/static/icon/site.webmanifest' },
-              { rel: 'mask-icon', href: '/static/icon/safari-pinned-tab.svg', color: '#5bbad5' },
-          ]}
-          meta={[
-            { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { property: 'og:title', content: 'Tire Information' },
-            { property: 'og:image', content: '/static/img/splash1920.png' }
-          ]}
-        />
-        <Navbar collapseOnSelect expand="lg" bg="dark" variant="dark" fixed="top">
+        <Head>
+          <title>Tire Information</title>
+          <link rel="shortcut icon" href="/static/icon/favicon.ico" />
+          <link rel="apple-touch-icon" sizes="180x180" href="/static/icon/apple-touch-icon.png" />
+          <link rel="icon" type="image/png" sizes="16x16" href="/static/icon/favicon-16x16.png" />
+          <link rel="icon" type="image/png" sizes="32x32" href="/static/icon/favicon-32x32.png" />
+          <link rel="manifest" href="/static/icon/site.webmanifest" />
+          <link rel="mask-icon" href="/static/icon/safari-pinned-tab.svg" color="#5bbad5" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta property="og:title" content="Tire Information" key="og:title" />
+          <meta property="og:image" content="/static/img/splash1920.png" />
+        </Head>
+        <Navbar collapseOnSelect expand="lg" bg="dark" variant="dark" fixed="top" className="px-3">
             <Navbar.Brand href="/">
                 <img
                     alt="Tire"
@@ -44,7 +39,7 @@ export default class NextjsDemo extends App {
             </Navbar.Brand>
             <Navbar.Toggle aria-controls="responsive-navbar-nav" />
             <Navbar.Collapse id="responsive-navbar-nav">
-                <Nav className="mr-auto">
+                <Nav className="me-auto">
                     <Nav.Link href="/pressure">Pressure</Nav.Link>
                 </Nav>
             </Navbar.Collapse>
